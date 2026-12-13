@@ -6,14 +6,15 @@ The portofolio consists of data science and machine-learning projects, primarily
 
 ## Projects
 
-| Project | Main learning focus | Notebook | Availability |
+| Project | Main learning focus | Project folder | Availability |
 |---|---|---|---|
-| House Price Regression | Building and evaluating a regression model for house prices. | [Open folder](Beginner/HousePriceRegression) | On `main` |
+| House Price Regression | Building and evaluating a regression model for house prices. | [Open folder](Beginner/HousePriceRegression/) | On `main` |
 | Telco Customer Churn | Preparing customer data and building a classification model to predict churn. | [Open folder](Beginner/TelcoCustomerChurn/) | On `main` |
-| Craigslist Used Car Price | Working on data cleaning and building a regression model to estimate used-car prices. | [Open folder](https://github.com/RobertMatei35/DataScienceProjects/blob/CraigslistUsedCares/Beginner/CraigslistUsedCars/) | On `CraigslistUsedCares` |
-| Residential EV Charging | Data processing, feature extaction and using unsupervised learning to identify user and charging patterns. | [Open folder](https://github.com/RobertMatei35/DataScienceProjects/blob/EVCharging/Beginner/EVCharging/) | On `EVCharging` |
-| Battery Remaining Useful Life (RUL) Estimator | Practicing an industry-oriented workflow and using Keras to build an ANN for battery RUL estimation. | [Open folder](https://github.com/RobertMatei35/DataScienceProjects/blob/Battery_RUL_Estimator/Intermediate/Battery_RUL_Estimator/) | On `Battery_RUL_Estimator` |
-| Austin Grand Prix Winner Prediction | Collecting and processing Formula 1 data from APIs, then applying machine learning to motorsport. | [Open folder](https://github.com/RobertMatei35/DataScienceProjects/blob/F1_AustinGP_WinnerPrediction/Intermediate/Formula1/AustinGP_WinnerPredictor/) | On `F1_AustinGP_WinnerPrediction` |
+| Craigslist Used Car Price | Cleaning data and building a regression model to estimate used-car prices. | [Open folder](Beginner/CraigslistUsedCars/) | On `main` |
+| Residential EV Charging | Processing charging data and using unsupervised learning to identify user and charging patterns. | [Open folder](Beginner/EVCharging/) | On `main` |
+| Battery Remaining Useful Life (RUL) Estimator | Comparing baseline models with a Keras neural network for battery RUL estimation. | [Open folder](Intermediate/Battery_RUL_Estimator/) | On `main` |
+| Austin Grand Prix Winner Prediction | Collecting and processing Formula 1 data from APIs, then applying machine learning to motorsport. | [Open folder](Intermediate/Formula1/AustinGP_WinnerPredictor/) | On `main` |
+| CIFAR-10 CNN Image Classification | Building a convolutional neural network for image classification, including data augmentation and GPU training. | [Open folder](https://github.com/RobertMatei35/DataScienceProjects/tree/CNN_From_Scratch/Intermediate/CNN_From_Scratch/) | On `CNN_From_Scratch` |
 
 ## Getting started
 
