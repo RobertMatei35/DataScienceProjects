@@ -14,7 +14,7 @@ The portofolio consists of data science and machine-learning projects, primarily
 | Residential EV Charging | Processing charging data and using unsupervised learning to identify user and charging patterns. | [Open folder](Beginner/EVCharging/) | On `main` |
 | Battery Remaining Useful Life (RUL) Estimator | Comparing baseline models with a Keras neural network for battery RUL estimation. | [Open folder](Intermediate/Battery_RUL_Estimator/) | On `main` |
 | Austin Grand Prix Winner Prediction | Collecting and processing Formula 1 data from APIs, then applying machine learning to motorsport. | [Open folder](Intermediate/Formula1/AustinGP_WinnerPredictor/) | On `main` |
-| CIFAR-10 CNN Image Classification | Building a convolutional neural network for image classification, including data augmentation and GPU training. | [Open folder](https://github.com/RobertMatei35/DataScienceProjects/tree/CNN_From_Scratch/Intermediate/CNN_From_Scratch/) | On `CNN_From_Scratch` |
+| CIFAR-10 CNN Image Classification | Building a convolutional neural network for image classification, including data augmentation and GPU training. | [Open folder](https://github.com/RobertMatei35/DataScienceProjects/tree/CNN_From_Scratch/Intermediate/CNN_From_Scratch/) | On `main` |
 
 ## Getting started
 
