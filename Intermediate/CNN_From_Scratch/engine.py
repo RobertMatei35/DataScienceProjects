@@ -97,9 +97,9 @@ def fit(model, train_loader, val_loader, criterion, optimizer, device, epochs, c
     Path(checkpoint_path).parent.mkdir(parents=True, exist_ok=True)
 
     for epoch in range(epochs):
-        t0 = time.time
+        t0 = time.time()
         train_loss, train_acc = train_one_epoch(model, train_loader, criterion, optimizer, device)
-        val_loss, val_acc, _, _ = evaluate(model, val_loader, criterion, device)
+        val_loss, val_acc = evaluate(model, val_loader, criterion, device)
 
         history['train_loss'].append(train_loss)
         history['train_acc'].append(train_acc)
