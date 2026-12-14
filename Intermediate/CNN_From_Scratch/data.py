@@ -80,16 +80,16 @@ def build_loaders(cfg, augment, batch_size, eval_batch_size, validation_fraction
     validation_loader = DataLoader(
         validation_dataset, 
         eval_batch_size, 
-        shuffle=True, 
+        shuffle=False, 
         num_workers=num_workers, 
         pin_memory=(device.type == 'cuda'))
     
     test_loader = DataLoader(
         test_dataset, 
         eval_batch_size, 
-        shuffle=True, 
+        shuffle=False, 
         num_workers=num_workers, 
         pin_memory=(device.type == 'cuda'))
 
-    return train_loader, validation_loader, test_loader
+    return train_loader, validation_loader, test_loader, class_names
 
