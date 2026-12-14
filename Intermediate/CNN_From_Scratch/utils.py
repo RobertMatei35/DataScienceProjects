@@ -12,7 +12,7 @@ def set_seed(seed):
 def get_device():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using: {device}")
-    if device == 'cuda':
+    if device.type == 'cuda':
         print(f"GPU name: {torch.cuda.get_device_name(0)}")
 
 def count_parameters(model):
