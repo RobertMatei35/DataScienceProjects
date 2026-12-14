@@ -15,6 +15,8 @@ def get_device():
     if device.type == 'cuda':
         print(f"GPU name: {torch.cuda.get_device_name(0)}")
 
+    return device
+
 def count_parameters(model):
     return sum(p.numel() for p in model.parameters())
 

@@ -9,7 +9,7 @@ OUTPUT_DIR = "outputs"
 DATASETS= {
     "fashion_mnist":{
         "hub_name": "zalando-datasets/fashion_mnist",
-        "image_column": "img",
+        "image_column": "image",
         "label_column": "label",
         "channels": 1,
         "image_size": 28,
