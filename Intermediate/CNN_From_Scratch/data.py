@@ -76,6 +76,7 @@ def build_loaders(cfg, augment, batch_size, eval_batch_size, validation_fraction
         batch_size, 
         shuffle=True, 
         num_workers=num_workers, 
+        persistent_workers=(num_workers > 0),
         pin_memory=(device.type == 'cuda'))
     
     validation_loader = DataLoader(
@@ -83,6 +84,7 @@ def build_loaders(cfg, augment, batch_size, eval_batch_size, validation_fraction
         eval_batch_size, 
         shuffle=False, 
         num_workers=num_workers, 
+        persistent_workers=(num_workers > 0),
         pin_memory=(device.type == 'cuda'))
     
     test_loader = DataLoader(
@@ -90,6 +92,7 @@ def build_loaders(cfg, augment, batch_size, eval_batch_size, validation_fraction
         eval_batch_size, 
         shuffle=False, 
         num_workers=num_workers, 
+        persistent_workers=(num_workers > 0),
         pin_memory=(device.type == 'cuda'))
 
     return train_loader, validation_loader, test_loader, class_names
