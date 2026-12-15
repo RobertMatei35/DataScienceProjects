@@ -1,3 +1,4 @@
+import numpy as np
 from datasets import load_dataset
 import torch
 from torch.utils.data import  Dataset, DataLoader
@@ -93,3 +94,20 @@ def build_loaders(cfg, augment, batch_size, eval_batch_size, validation_fraction
 
     return train_loader, validation_loader, test_loader, class_names
 
+def compute_channel_stats(channels, split, image_col):
+    """Per-channel mean and std of a training split, with pixel values scaled to 0–1."""
+    # Compute channel statistics from the training partition only.
+    channel_sum = np.zeros(channels, dtype=np.float64)
+    channel_squared_sum = np.zeros(channels, dtype=np.float64)
+    pixel_count = 0
+    for image in split[image_col]:
+        pixels = np.asarray(image, dtype=np.float32) / 255.0
+        channel_sum += pixels.sum(axis=(0, 1), dtype=np.float64)
+        channel_squared_sum += np.square(pixels).sum(axis=(0, 1), dtype=np.float64)
+        pixel_count += pixels.shape[0] * pixels.shape[1]
+
+    channel_mean = channel_sum / pixel_count
+    channel_variance = np.maximum(channel_squared_sum / pixel_count - channel_mean ** 2, 0.0)
+    channel_std = np.sqrt(channel_variance)
+
+    return tuple(channel_mean.tolist()), tuple(channel_std.tolist())
