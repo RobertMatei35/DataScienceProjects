@@ -1,12 +1,12 @@
 {
   "dataset": "cifar10",
   "run": "final",
-  "epochs": 30,
+  "epochs": 50,
   "parameter_nr": 545290,
-  "best_val_acc": 0.749,
-  "test_acc": 0.7474,
-  "test_loss": 0.7209,
-  "train_minutes": 17.2,
+  "best_val_acc": 0.7653,
+  "test_acc": 0.7627,
+  "test_loss": 0.6827,
+  "train_minutes": 10.3,
   "seed": 42,
   "device": "NVIDIA GeForce GTX 1050 Ti"
 }

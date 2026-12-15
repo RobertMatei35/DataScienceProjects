@@ -28,7 +28,7 @@ DATASETS= {
         "mean": (0.4914, 0.4822, 0.4465),
         "std": (0.2470, 0.2435, 0.2616),
         "baseline_epochs": 10,
-        "final_epochs": 30,
+        "final_epochs": 50,
         "crop_padding": 4,
     }
 }

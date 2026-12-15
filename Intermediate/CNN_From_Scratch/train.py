@@ -24,8 +24,10 @@ def main():
     parser.add_argument('--run', choices=list(RUNS), required=True)
     args = parser.parse_args()
 
+    torch.backends.cudnn.benchmark = True
+
     set_seed(SEED)
-    device = get_device()
+    device = get_device() 
     cfg, run = DATASETS[args.dataset], RUNS[args.run]
     out_dir = Path(OUTPUT_DIR)/f"{args.dataset}_{args.run}"
     checkpoint_path = out_dir / "best_model.pt"
