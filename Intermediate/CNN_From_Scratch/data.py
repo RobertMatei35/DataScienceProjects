@@ -2,40 +2,60 @@ import numpy as np
 from datasets import load_dataset
 import torch
 from torch.utils.data import  Dataset, DataLoader
-import torchvision.transforms as transforms
+from torchvision.transforms import v2 as T
+
+def hf_split_to_tensors(split, image_col, label_col):
+    """Decode all images of a Hugging Face split once.
+    Returns X as a uint8 tensor (N, C, H, W) and y as a long tensor (N,)."""
+
+    X = np.stack([np.asarray(img) for img in split[image_col]])
+    if X.ndim == 3:
+        X = X[..., None]
+    X = torch.from_numpy(X).permute(0, 3, 1, 2).contiguous()
+    y = torch.tensor(split[label_col], dtype=torch.long)
+
+    return X, y
 
 
-class ImageDataset(Dataset):
-    def __init__(self, dataset, image_col, label_col, transform=None):
-        self.dataset = dataset
-        self.image_col = image_col
-        self.label_col = label_col
+class TensorImageDataset(Dataset):
+    """Dataset serving images from pre-decoded tensors held in RAM.
+
+    Args:
+        X: uint8 tensor of shape (N, C, H, W) with all images of the split.
+        y: long tensor of shape (N,) with the class labels.
+        transform: optional transform applied to each image tensor
+            (e.g. augmentation, conversion to float, normalization).
+
+    Returns (image, label) pairs, where image is the transformed tensor.
+    """
+    def __init__(self, X, y, transform=None):
+        self.X = X
+        self.y = y
         self.transform = transform
 
     def __len__(self):
-        return len(self.dataset)
+        return len(self.y)
 
     def __getitem__(self, idx):
-        item = self.dataset[idx]
-        image = item[self.image_col]
-        label = int(item[self.label_col])
+        image = self.X[idx]
+        label = self.y[idx]
         if self.transform:
             image = self.transform(image)
         return image, label
 
 def build_transforms(cfg, augment):
-    steps = []
+    steps = [T.ToImage()]
     if augment:
         steps += [
-            transforms.RandomCrop(cfg['image_size'], padding=cfg['crop_padding']),
-            transforms.RandomHorizontalFlip(),
+            T.RandomCrop(cfg['image_size'], padding=cfg['crop_padding']),
+            T.RandomHorizontalFlip(),
         ]
     steps += [
-        transforms.ToTensor(),
-        transforms.Normalize(mean=cfg['mean'], std=cfg['std'])
+        T.ToDtype(torch.float32, scale=True),
+        T.Normalize(mean=cfg['mean'], std=cfg['std'])
     ]
 
-    return transforms.Compose(steps)
+    return T.Compose(steps)
 
 
 def build_loaders(cfg, augment, batch_size, eval_batch_size, validation_fraction, seed, num_workers, device):
@@ -51,23 +71,24 @@ def build_loaders(cfg, augment, batch_size, eval_batch_size, validation_fraction
 
     train_split, val_split, test_split = split['train'], split['test'], ds['test']
 
-    train_dataset = ImageDataset(
-        train_split,
-        image_col=cfg['image_column'],
-        label_col=cfg['label_column'], 
+    X_train, y_train = hf_split_to_tensors(train_split, cfg["image_column"], cfg["label_column"])
+    X_val, y_val = hf_split_to_tensors(val_split, cfg["image_column"], cfg["label_column"])
+    X_test, y_test = hf_split_to_tensors(test_split, cfg["image_column"], cfg["label_column"])
+
+    train_dataset = TensorImageDataset(
+        X_train,
+        y_train, 
         transform=build_transforms(cfg, augment)
     )
-    validation_dataset = ImageDataset(
-        val_split,
-        image_col=cfg['image_column'],
-        label_col=cfg['label_column'],        
+    validation_dataset = TensorImageDataset(
+        X_val,
+        y_val,       
         transform=build_transforms(cfg, augment=False)
     )
     
-    test_dataset = ImageDataset(
-        test_split,
-        image_col=cfg['image_column'],
-        label_col=cfg['label_column'],
+    test_dataset = TensorImageDataset(
+        X_test,
+        y_test,
         transform=build_transforms(cfg, augment=False)
     )
 

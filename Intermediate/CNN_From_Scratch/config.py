@@ -14,7 +14,7 @@ DATASETS= {
         "channels": 1,
         "image_size": 28,
         "mean": (0.2862,),
-        "std": (0.3531),
+        "std": (0.3531,),
         "baseline_epochs": 10,
         "final_epochs": 15,
         "crop_padding": 2,
