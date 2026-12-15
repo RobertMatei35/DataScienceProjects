@@ -22,5 +22,11 @@ optimizer = optim.Adam(model.parameters(), lr=run["lr"])
 history, best_val_acc = fit(model, train_loader, val_loader, criterion, optimizer,
                             device, epochs=2, checkpoint_path="outputs/test/model.pt")
 
-test_loss, test_acc = evaluate(model, test_loader, criterion, device)
+test_loss, test_acc, labels, preds = evaluate(model, test_loader, criterion, device)
 print(test_acc)
+
+from plots import plot_history, plot_confusion_matrix
+
+plot_history(history)
+plot_confusion_matrix(labels, preds, class_names, title="Confusion Matrix test run")
+# plot_history(history, title="saved", save_path="outputs/test/curves.png")   # check the file appears

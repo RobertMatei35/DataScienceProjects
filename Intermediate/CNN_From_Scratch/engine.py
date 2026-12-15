@@ -41,7 +41,7 @@ def train_one_epoch(model, loader, criterion, optimizer, device):
 
 def evaluate(model, loader, criterion, device):
     """Evaluate on `loader` without training.
-    Returns (average loss, accuracy, predictions, true labels)."""
+    Returns (average loss, accuracy, true labels, predictions)."""
     # 1. model.eval()
     # 2. running_loss, correct, total = 0.0, 0, 0 ; all_preds, all_labels = [], []
     # 3. with torch.no_grad():
@@ -55,6 +55,7 @@ def evaluate(model, loader, criterion, device):
     model.eval()
 
     running_loss, correct, total = 0.0, 0, 0
+    true_labels, predicted_labels = [], []
 
     with torch.no_grad():
         for images, labels in loader:
@@ -63,12 +64,16 @@ def evaluate(model, loader, criterion, device):
 
             outputs = model(images)
             loss = criterion(outputs, labels)
+            preds = outputs.argmax(dim=1)
 
             running_loss += loss.item() * labels.size(0)
-            correct += (outputs.argmax(dim=1) == labels).sum().item()
+            correct += (preds == labels).sum().item()
             total += labels.size(0)
 
-    return running_loss / total, correct / total
+            true_labels.extend(labels.cpu().tolist())
+            predicted_labels.extend(preds.cpu().tolist())
+
+    return running_loss / total, correct / total, true_labels, predicted_labels
 
 def fit(model, train_loader, val_loader, criterion, optimizer, device, epochs, checkpoint_path):
     """Full training: epochs of train + validate, saving the best model.
@@ -99,7 +104,7 @@ def fit(model, train_loader, val_loader, criterion, optimizer, device, epochs, c
     for epoch in range(epochs):
         t0 = time.time()
         train_loss, train_acc = train_one_epoch(model, train_loader, criterion, optimizer, device)
-        val_loss, val_acc = evaluate(model, val_loader, criterion, device)
+        val_loss, val_acc, _, _ = evaluate(model, val_loader, criterion, device)
 
         history['train_loss'].append(train_loss)
         history['train_acc'].append(train_acc)
@@ -119,4 +124,4 @@ def fit(model, train_loader, val_loader, criterion, optimizer, device, epochs, c
             f"{time.time() - t0:.1f}s{marker}"
         )
 
-        return history, best_val_acc
+    return history, best_val_acc
