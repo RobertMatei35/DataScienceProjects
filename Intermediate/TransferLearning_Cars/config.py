@@ -3,8 +3,11 @@ VAL_FRACTION = 0.2
 OUTPUT_DIR = 'outputs'
 DATASET = 'tanganke/stanford_cars'
 IMAGE_COLUMN = 'image'
-IMAGE_LABEL = 'label'
+LABEL_COLUMNS = 'label'
 IMAGE_SIZE = 224
+BATCH_SIZE = 64
+EVAL_BATCH_SIZE = 128
+NUM_WORKERS = 2
 MEAN = (0.485, 0.456, 0.406)
 STD = (0.229, 0.224, 0.225)
 
@@ -25,18 +28,16 @@ RUNS = {
         "model": "resnet18.a1_in1k",
         "pretrained": True,
         "freeze_backbone": True,
-        # "image_size": 224,
         "epochs": 10,
         "lr": 1e-3,
         "backbone_lr": None,
         "scheduler": "cosine",
         "augment": True,
     },
-    "finetune": {               #Resnet with last few layers retrained
+    "finetune": {               #Resnet retrained
         "model": "resnet18.a1_in1k",
         "pretrained": True,
         "freeze_backbone": False,
-        "image_size": 224,
         "epochs": 20,
         "lr": 1e-3,
         "backbone_lr": 1e-4,
