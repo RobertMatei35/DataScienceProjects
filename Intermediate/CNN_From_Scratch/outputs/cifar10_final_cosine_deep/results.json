@@ -1,0 +1,15 @@
+{
+  "dataset": "cifar10",
+  "run": "final_cosine_deep",
+  "epochs": 50,
+  "parameter_nr": 551466,
+  "best_val_acc": 0.8658,
+  "test_acc": 0.8617,
+  "test_loss": 0.4138,
+  "train_minutes": 9.8,
+  "seed": 42,
+  "device": "NVIDIA GeForce GTX 1050 Ti",
+  "scheduler": "cosine",
+  "lr": 0.001,
+  "model": "cnn3"
+}
