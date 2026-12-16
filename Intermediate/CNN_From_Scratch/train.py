@@ -51,11 +51,11 @@ def main():
     test_loss, test_acc, labels, preds = evaluate(model, test_loader, criterion, device)
     print(f"Test accuracy: {test_acc:.4f} | test loss: {test_loss:.4f} | training time: {train_minutes:.1f} min")
 
-    plot_history(history)
+    plot_history(history, save_path=out_dir / "learning_curves.png")
     plot_confusion_matrix(labels, preds, class_names, title="Confusion Matrix test run")
     # plot_history(history, title="saved", save_path="outputs/test/curves.png")   # check the file appears
 
-    report = classification_report(labels, preds, target_names=class_names)
+    report = classification_report(labels, preds, target_names=class_names, save_path=out_dir / "confusion_matrix.png")
     print(report)
     (out_dir / "classification_report.txt").write_text(report)
 
