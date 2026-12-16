@@ -11,7 +11,7 @@ from sklearn.metrics import classification_report
 from config import DATASETS, RUNS, BATCH_SIZE, EVAL_BATCH_SIZE, VAL_FRACTION, SEED, NUM_WORKERS, OUTPUT_DIR
 from utils import set_seed, get_device, count_parameters, save_json
 from data import build_loaders
-from model import ImageCNN
+from model import MODELS
 from engine import fit, evaluate
 from plots import plot_history, plot_confusion_matrix
 
@@ -37,7 +37,7 @@ def main():
         cfg, augment=run["augment"], batch_size=BATCH_SIZE, eval_batch_size=EVAL_BATCH_SIZE,
         validation_fraction=VAL_FRACTION, seed=SEED, num_workers=NUM_WORKERS, device=device)
 
-    model = ImageCNN(cfg["channels"], len(class_names), cfg["image_size"],
+    model = MODELS[run["model"]](cfg["channels"], len(class_names), cfg["image_size"],
                     dropout_p=run["dropout_p"], use_batch_norm=run["use_batch_norm"]).to(device)
     criterion = nn.CrossEntropyLoss()
     optimizer = optim.Adam(model.parameters(), lr=run["lr"])
@@ -75,7 +75,8 @@ def main():
         "seed": SEED,
         "device": torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu",
         "scheduler": run.get("scheduler"),
-        "lr": run["lr"]
+        "lr": run["lr"],
+        "model": run["model"]
     }
 
     save_json(results, out_dir/'results.json')
