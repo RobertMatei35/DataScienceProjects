@@ -75,7 +75,7 @@ def evaluate(model, loader, criterion, device):
 
     return running_loss / total, correct / total, true_labels, predicted_labels
 
-def fit(model, train_loader, val_loader, criterion, optimizer, device, epochs, checkpoint_path):
+def fit(model, train_loader, val_loader, criterion, optimizer, device, epochs, checkpoint_path, scheduler=None):
     """Full training: epochs of train + validate, saving the best model.
     Returns (history, best_val_acc)."""
     # 1. history = {"train_loss": [], "train_acc": [], "val_loss": [], "val_acc": []}
@@ -95,6 +95,7 @@ def fit(model, train_loader, val_loader, criterion, optimizer, device, epochs, c
         "train_acc": [],
         "val_loss": [],
         "val_acc": [],
+        "lr": [],
     }
 
     best_val_acc = 0.0
@@ -105,11 +106,15 @@ def fit(model, train_loader, val_loader, criterion, optimizer, device, epochs, c
         t0 = time.time()
         train_loss, train_acc = train_one_epoch(model, train_loader, criterion, optimizer, device)
         val_loss, val_acc, _, _ = evaluate(model, val_loader, criterion, device)
+        current_lr = optimizer.param_groups[0]["lr"]
+        if scheduler is not None:
+            scheduler.step()
 
         history['train_loss'].append(train_loss)
         history['train_acc'].append(train_acc)
         history['val_loss'].append(val_loss)
         history['val_acc'].append(val_acc)
+        history['lr'].append(current_lr)
 
         marker = ""
         if val_acc > best_val_acc:
@@ -121,7 +126,8 @@ def fit(model, train_loader, val_loader, criterion, optimizer, device, epochs, c
             f"Epoch {epoch + 1}/{epochs} | "
             f"train loss {train_loss:.4f}, acc {train_acc:.4f} | "
             f"val loss {val_loss:.4f}, acc {val_acc:.4f} | "
-            f"{time.time() - t0:.1f}s{marker}"
+            f"lr {current_lr:.2e}"
+            f"{time.time() - t0:.1f}s{marker} |"
         )
 
     return history, best_val_acc

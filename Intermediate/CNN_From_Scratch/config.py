@@ -17,6 +17,7 @@ DATASETS= {
         "std": (0.3531,),
         "baseline_epochs": 10,
         "final_epochs": 15,
+        "final_cosine_epochs": 15,
         "crop_padding": 2,
         },
     "cifar10":{
@@ -29,6 +30,7 @@ DATASETS= {
         "std": (0.2470, 0.2435, 0.2616),
         "baseline_epochs": 10,
         "final_epochs": 50,
+        "final_cosine_epochs": 50,
         "crop_padding": 4,
     }
 }
@@ -39,11 +41,20 @@ RUNS = {
         "use_batch_norm": False,
         "augment": False,
         "lr": 1e-3,
+        "scheduler": None,
     },
     "final":{
         "dropout_p": 0.2,
         "use_batch_norm": True,
         "augment": True,
         "lr": 1e-3,
+        "scheduler": None,
+    },
+    "final_cosine":{
+            "dropout_p": 0.2,
+            "use_batch_norm": True,
+            "augment": True,
+            "lr": 1e-3,
+            "scheduler": "cosine",
     }
 }

@@ -29,6 +29,7 @@ def main():
     set_seed(SEED)
     device = get_device() 
     cfg, run = DATASETS[args.dataset], RUNS[args.run]
+    epochs=cfg[f'{args.run}_epochs']
     out_dir = Path(OUTPUT_DIR)/f"{args.dataset}_{args.run}"
     checkpoint_path = out_dir / "best_model.pt"
 
@@ -40,11 +41,14 @@ def main():
                     dropout_p=run["dropout_p"], use_batch_norm=run["use_batch_norm"]).to(device)
     criterion = nn.CrossEntropyLoss()
     optimizer = optim.Adam(model.parameters(), lr=run["lr"])
+    scheduler = None
+    if run.get("scheduler") == 'cosine':
+        scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
+
 
     t0 = time.time()
-    epochs=cfg[f'{args.run}_epochs']
     history, best_val_acc = fit(model, train_loader, val_loader, criterion, optimizer,
-                                device, epochs=epochs, checkpoint_path=checkpoint_path)
+                                device, epochs=epochs, checkpoint_path=checkpoint_path, scheduler=scheduler)
     train_minutes = (time.time() - t0) / 60
 
     model.load_state_dict(torch.load(checkpoint_path, map_location=device))
@@ -69,7 +73,9 @@ def main():
         "test_loss": round(test_loss, 4),
         "train_minutes": round(train_minutes, 1),
         "seed": SEED,
-        "device": torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu"
+        "device": torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu",
+        "scheduler": run.get("scheduler"),
+        "lr": run["lr"]
     }
 
     save_json(results, out_dir/'results.json')
