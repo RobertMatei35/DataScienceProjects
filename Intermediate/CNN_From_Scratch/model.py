@@ -2,6 +2,19 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as func
 
+def conv_block(in_ch, out_ch, use_batch_norm, dropout_p):
+    """Two conv-BN-ReLU layers followed by a 2x2 max pool."""
+    return nn.Sequential(
+        nn.Conv2d(in_ch, out_ch, 3, 1, padding=1),
+        nn.BatchNorm2d(out_ch) if use_batch_norm else nn.Identity(),
+        nn.ReLU(),
+        nn.Conv2d(out_ch, out_ch, 3, 1, padding=1),   # second conv: in and out are both out_ch
+        nn.BatchNorm2d(out_ch) if use_batch_norm else nn.Identity(),
+        nn.ReLU(),
+        nn.MaxPool2d(2, 2),
+        nn.Dropout2d(dropout_p)
+    )
+
 class ImageCNN(nn.Module):
     """Two-convolution CNN for image classification.
 
@@ -46,16 +59,10 @@ class ImageCNNDeep(nn.Module):
     """
     def __init__(self, in_channels=3, num_classes=10, image_size=32, dropout_p=0.0, use_batch_norm=False):
         super().__init__()
-        self.conv1 = nn.Conv2d(in_channels, 32, 3, 1, padding=1)
-        self.batch_norm1 = nn.BatchNorm2d(32) if use_batch_norm else nn.Identity()
+        self.block1 = conv_block(in_channels, 32, use_batch_norm, dropout_p)
+        self.block2 = conv_block(32, 64, use_batch_norm, dropout_p)
+        self.block3 = conv_block(64, 128, use_batch_norm, dropout_p)
 
-        self.conv2 = nn.Conv2d(32, 64, 3, 1, padding=1)
-        self.batch_norm2 = nn.BatchNorm2d(64) if use_batch_norm else nn.Identity()
-
-        self.conv3 = nn.Conv2d(64, 128, 3, 1, padding=1)
-        self.batch_norm3 = nn.BatchNorm2d(128) if use_batch_norm else nn.Identity()
-
-        self.pool = nn.MaxPool2d(2,2)
         final_size = image_size // 8
 
         self.fc1 = nn.Linear(128 * final_size * final_size, 128)
@@ -63,9 +70,9 @@ class ImageCNNDeep(nn.Module):
         self.fc2 = nn.Linear(128, num_classes)
 
     def forward(self, x):
-        x = self.pool(func.relu(self.batch_norm1(self.conv1(x))))
-        x = self.pool(func.relu(self.batch_norm2(self.conv2(x))))
-        x = self.pool(func.relu(self.batch_norm3(self.conv3(x))))
+        x = self.block1(x)
+        x = self.block2(x)
+        x = self.block3(x)
         x = torch.flatten(x, 1)
         x = func.relu(self.fc1(x))
         x = self.dropout(x)
