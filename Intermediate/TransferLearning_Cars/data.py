@@ -30,8 +30,9 @@ def build_transforms(image_size, augment):
     ]
     if augment:
         steps+= [
-            T.RandomResizedCrop(image_size, scale=(0.75, 1), ratio=(0.9, 1.1)),
+            T.RandomResizedCrop(image_size, scale=(0.5, 1), ratio=(0.9, 1.1)),
             T.RandomHorizontalFlip(),
+            T.TrivialAugmentWide(),
         ]
     steps += [
         T.ToImage(),

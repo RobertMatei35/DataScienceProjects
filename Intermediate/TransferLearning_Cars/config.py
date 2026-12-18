@@ -4,8 +4,8 @@ OUTPUT_DIR = 'outputs'
 DATASET = 'tanganke/stanford_cars'
 IMAGE_COLUMN = 'image'
 LABEL_COLUMN = 'label'
-IMAGE_SIZE = 224
-BATCH_SIZE = 64
+IMAGE_SIZE = 288
+BATCH_SIZE = 32
 EVAL_BATCH_SIZE = 128
 NUM_WORKERS = 2
 MEAN = (0.485, 0.456, 0.406)
@@ -38,9 +38,19 @@ RUNS = {
         "model": "resnet18.a1_in1k",
         "pretrained": True,
         "freeze_backbone": False,
+        "epochs": 30,
+        "lr": 1e-3,
+        "backbone_lr": 3e-4,
+        "scheduler": "cosine",
+        "augment": True,
+    },
+    "finetune_288": {               #Resnet retrained
+        "model": "resnet18.a1_in1k",
+        "pretrained": True,
+        "freeze_backbone": False,
         "epochs": 20,
         "lr": 1e-3,
-        "backbone_lr": 1e-4,
+        "backbone_lr": 3e-4,
         "scheduler": "cosine",
         "augment": True,
     },

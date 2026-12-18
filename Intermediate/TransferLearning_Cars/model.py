@@ -55,13 +55,14 @@ def build_model(run, num_classes):
 def build_optimizer(model, run):
     if run['freeze_backbone']:
         trainable = [p for p in model.parameters() if p.requires_grad]
-        return optim.Adam(trainable, lr=run['lr'])
+        return optim.AdamW(trainable, lr=run['lr'], weight_decay=0.01)
 
     head_params = list(model.get_classifier().parameters())
     head_ids = {id(p) for p in head_params}
     backbone_params = [p for p in model.parameters() if id(p) not in head_ids]
 
-    return optim.Adam([
+    return optim.AdamW([
             {"params": head_params, "lr": run['lr']},
             {"params": backbone_params, "lr": run['backbone_lr']}
-        ])
+        ],
+        weight_decay=0.1)
