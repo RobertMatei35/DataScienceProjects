@@ -12,7 +12,7 @@ from sklearn.metrics import classification_report
 from config import SEED, OUTPUT_DIR, VAL_FRACTION, NUM_WORKERS, RUNS
 from utils import set_seed, get_device, count_parameters, save_json
 from data import build_loaders
-from model import build_model, build_optimizer
+from model import ImageCNNDeep, build_model, build_optimizer
 from engine import fit, evaluate
 from plots import plot_history, plot_confusion_matrix
 
@@ -34,7 +34,12 @@ def main():
         augment=run['augment'], image_size=run['image_size'], batch_size=run['batch_size'], eval_batch_size=run['eval_batch_size'],
         validation_fraction=VAL_FRACTION, seed=SEED, num_workers=NUM_WORKERS, device=device )
 
-    model = build_model(run, num_classes=len(class_names)).to(device)
+    if run['model'] == 'cnn6':
+        model = ImageCNNDeep(3, num_classes=len(class_names), image_size=run['image_size'],
+                            dropout_p=run['dropout_p'], use_batch_norm=run['use_batch_norm']).to(device)
+    else:
+        model = build_model(run, num_classes=len(class_names)).to(device)
+    
     criterion = nn.CrossEntropyLoss()
     optimizer = build_optimizer(model, run)
     scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs) if run['scheduler'] == 'cosine' else None
