@@ -4,9 +4,6 @@ OUTPUT_DIR = 'outputs'
 DATASET = 'tanganke/stanford_cars'
 IMAGE_COLUMN = 'image'
 LABEL_COLUMN = 'label'
-IMAGE_SIZE = 288
-BATCH_SIZE = 32
-EVAL_BATCH_SIZE = 128
 NUM_WORKERS = 2
 MEAN = (0.485, 0.456, 0.406)
 STD = (0.229, 0.224, 0.225)
@@ -28,6 +25,9 @@ RUNS = {
         "model": "resnet18.a1_in1k",
         "pretrained": True,
         "freeze_backbone": True,
+        "image_size": 244,
+        "batch_size": 128,
+        "eval_batch_size": 256,
         "epochs": 20,
         "lr": 1e-3,
         "backbone_lr": None,
@@ -38,17 +38,36 @@ RUNS = {
         "model": "resnet18.a1_in1k",
         "pretrained": True,
         "freeze_backbone": False,
+        "image_size": 244,
+        "batch_size": 128,
+        "eval_batch_size": 256,
         "epochs": 30,
         "lr": 1e-3,
         "backbone_lr": 3e-4,
         "scheduler": "cosine",
         "augment": True,
     },
-    "finetune_288": {               #Resnet retrained
+    "finetune_288": {               #Resnet with 288 img size retrained
         "model": "resnet18.a1_in1k",
         "pretrained": True,
         "freeze_backbone": False,
+        "image_size": 288,
+        "batch_size": 64,
+        "eval_batch_size": 128,
         "epochs": 20,
+        "lr": 1e-3,
+        "backbone_lr": 3e-4,
+        "scheduler": "cosine",
+        "augment": True,
+    },
+    "resnet50_288": {               #Resnet50 with 288 img size retrained
+        "model": "resnet50.a1_in1k",
+        "pretrained": True,
+        "freeze_backbone": False,
+        "image_size": 288,
+        "batch_size": 16,
+        "eval_batch_size": 32,
+        "epochs": 10,
         "lr": 1e-3,
         "backbone_lr": 3e-4,
         "scheduler": "cosine",

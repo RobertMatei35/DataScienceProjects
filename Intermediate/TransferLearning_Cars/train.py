@@ -9,7 +9,7 @@ import torch.optim as optim
 
 from sklearn.metrics import classification_report
 
-from config import SEED, OUTPUT_DIR, IMAGE_SIZE, BATCH_SIZE, EVAL_BATCH_SIZE, VAL_FRACTION, NUM_WORKERS, RUNS
+from config import SEED, OUTPUT_DIR, VAL_FRACTION, NUM_WORKERS, RUNS
 from utils import set_seed, get_device, count_parameters, save_json
 from data import build_loaders
 from model import build_model, build_optimizer
@@ -31,7 +31,7 @@ def main():
     checkpoint_path = out_dir / "best_model.pt"
 
     train_loader, val_loader, test_loader, class_names = build_loaders(
-        augment=run['augment'], image_size=IMAGE_SIZE, batch_size=BATCH_SIZE, eval_batch_size=EVAL_BATCH_SIZE,
+        augment=run['augment'], image_size=run['image_size'], batch_size=run['batch_size'], eval_batch_size=run['eval_batch_size'],
         validation_fraction=VAL_FRACTION, seed=SEED, num_workers=NUM_WORKERS, device=device )
 
     model = build_model(run, num_classes=len(class_names)).to(device)
