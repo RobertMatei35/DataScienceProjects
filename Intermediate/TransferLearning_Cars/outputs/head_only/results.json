@@ -2,15 +2,15 @@
   "run": "head_only",
   "seed": 42,
   "device": "NVIDIA GeForce GTX 1050 Ti",
-  "epochs": 10,
+  "epochs": 20,
   "lr": 0.001,
   "backbone_lr": null,
   "model": "resnet18.a1_in1k",
   "scheduler": "cosine",
   "parameter_nr": 11277060,
   "trainable_parameters": 100548,
-  "best_val_acc": 0.2462,
-  "test_acc": 0.2405,
-  "test_loss": 3.8326,
-  "train_minutes": 7.8
+  "best_val_acc": 0.2873,
+  "test_acc": 0.2862,
+  "test_loss": 3.4304,
+  "train_minutes": 14.7
 }

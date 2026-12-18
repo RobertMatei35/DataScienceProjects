@@ -28,7 +28,7 @@ RUNS = {
         "model": "resnet18.a1_in1k",
         "pretrained": True,
         "freeze_backbone": True,
-        "epochs": 10,
+        "epochs": 20,
         "lr": 1e-3,
         "backbone_lr": None,
         "scheduler": "cosine",
