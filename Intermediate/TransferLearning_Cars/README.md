@@ -103,7 +103,7 @@ The takeaway for the comparison is that on a small fine-grained dataset, pretrai
 - **Image size of `head_only` and `finetune` is 244 px** (the value in `config.py`), not the more common 224. Both numbers are in the same range, but be careful when comparing them with 224 px results elsewhere.
 - Test accuracy was recorded for every run, but runs were compared on the validation set.
 
-## Next steps
+## Possible Improvements
 
 - Diagnose the from-scratch CNN (single-batch test, global average pooling, no augmentation), or replace the flatten layer and add a fourth block.
 - Compare ConvNeXt-Tiny (`convnext_tiny.in12k_ft_in1k`), which has similar cost to ResNet-50 but was pretrained on more data.
