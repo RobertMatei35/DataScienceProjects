@@ -1,0 +1,16 @@
+{
+  "run": "finetune_288",
+  "seed": 42,
+  "device": "NVIDIA GeForce GTX 1050 Ti",
+  "epochs": 20,
+  "lr": 0.001,
+  "backbone_lr": 0.0003,
+  "model": "resnet18.a1_in1k",
+  "scheduler": "cosine",
+  "parameter_nr": 11277060,
+  "trainable_parameters": 11277060,
+  "best_val_acc": 0.8226,
+  "test_acc": 0.8157,
+  "test_loss": 0.6828,
+  "train_minutes": 28.4
+}

@@ -1,0 +1,16 @@
+{
+  "run": "scratch",
+  "seed": 42,
+  "device": "NVIDIA GeForce GTX 1050 Ti",
+  "epochs": 20,
+  "lr": 0.0003,
+  "backbone_lr": null,
+  "model": "cnn6",
+  "scheduler": "cosine",
+  "parameter_nr": 4507620,
+  "trainable_parameters": 4507620,
+  "best_val_acc": 0.0086,
+  "test_acc": 0.0085,
+  "test_loss": 5.2778,
+  "train_minutes": 12.5
+}
