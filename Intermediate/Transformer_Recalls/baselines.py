@@ -8,21 +8,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, f1_score, classification_report, confusion_matrix
 from config import SEED, DATA_DIR, BASELINES
-
-def load_label_map():
-    label_map = json.loads((Path(DATA_DIR) / "label_map.json").read_text(encoding="utf-8"))
-    return label_map, sorted(label_map, key=label_map.get)
-
-def load_split(name, label_map):
-    """Read <name>.parquet; return the DataFrame and integer labels y."""
-    df = pd.read_parquet(Path(DATA_DIR) / f"{name}.parquet")
-    y = df['LABEL'].map(label_map).to_numpy()
-    
-    return df, y
-
-def make_text(df, text_cols):
-    """Join the chosen text columns with a space (this is what makes field ablations a config change)."""
-    return df[text_cols].astype(str).agg(" ".join, axis=1).str.strip()
+from data import load_label_map, load_split, make_text
 
 def evaluate(y_true, y_pred, class_names):
     """Return a dict: accuracy, macro_f1, weighted_f1, plus the report text and confusion matrix."""
