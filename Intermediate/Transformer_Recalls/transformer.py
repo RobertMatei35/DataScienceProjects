@@ -71,6 +71,7 @@ class EncoderBlock(nn.Module):
     def forward(self, x, mask):
         x = x + self.attn(self.ln1(x), mask)
         x = x + self.ffn(self.ln2(x))
+        return x
 
 class Embeddings(nn.Module):
     def __init__(self, vocab_size, d_model, max_len, dropout=0.1, pad_id=0, pos_type='learned'):
@@ -115,8 +116,8 @@ class TransformerClassifier(nn.Module):
         self.pool = pool
         self.embed = Embeddings(vocab_size, d_model, max_len, dropout, pad_id, pos_type)
         self.blocks = nn.ModuleList(
-            [EncoderBlock(d_model, n_heads, d_ff, dropout)]
-            for _ in range(n_layers)
+            [EncoderBlock(d_model, n_heads, d_ff, dropout)
+            for _ in range(n_layers)]
         )
         self.final_ln = nn.LayerNorm(d_model)
         self.head_dropout = nn.Dropout(dropout)
@@ -128,10 +129,10 @@ class TransformerClassifier(nn.Module):
     @staticmethod
     def _init_weights(module):
         if isinstance(module, nn.Linear):
-            nn.init.normal_(module.weight, mean=0.0, std=0.2)
+            nn.init.normal_(module.weight, mean=0.0, std=0.02)
             nn.init.zeros_(module.bias)
         elif isinstance(module, nn.Embedding):
-            nn.init.normal_(module.weight, mean=0.0, std=0.2)
+            nn.init.normal_(module.weight, mean=0.0, std=0.02)
 
     def forward(self, input_ids, attention_mask):
         mask = attention_mask[:, None, None, :]
