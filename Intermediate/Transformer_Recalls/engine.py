@@ -12,6 +12,14 @@ def set_seed(seed):
     torch.manual_seed(seed)
     torch.cuda.manual_seed(seed)
 
+def get_device():
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"Using: {device}")
+    if device.type == 'cuda':
+        print(f"GPU name: {torch.cuda.get_device_name(0)}")
+
+    return device
+
 def train_one_epoch(model, loader, criterion, optimizer, device, scheduler, clip_norm):
     """Train for one pass over `loader`. Returns (average loss, accuracy)."""
     model.train()
