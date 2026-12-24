@@ -3,12 +3,13 @@ import argparse, json, time
 from pathlib import Path
 import matplotlib.pyplot as plt
 
-from config import SEED, DATA_DIR, BASELINES, RUNS
+from config import SEED, RUNS, TOKENIZER_NAME
 from data import load_tokenizer, build_loaders
 from engine import set_seed, get_device, fit, evaluate_transf
 from baselines import evaluate, save_outputs
 
 from transformer import TransformerClassifier
+from transformers import AutoModelForSequenceClassification
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -43,6 +44,15 @@ def save_curves(out_dir, run_name, history):
     fig.savefig(out_dir / "learning_curves.png", dpi=150)
     plt.close(fig)
 
+class DistilBertClassifier(nn.Module):
+    """Pretrained DistilBERT with the same call and output as TransformerClassifier."""
+    def __init__(self, n_classes):
+        super().__init__()
+        self.model = AutoModelForSequenceClassification.from_pretrained(TOKENIZER_NAME, num_labels=n_classes)
+
+    def forward(self, input_ids, attention_mask):
+        return self.model(input_ids=input_ids, attention_mask=attention_mask).logits
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", required=True)
@@ -55,7 +65,7 @@ def main():
     if out_dir.exists():
         raise SystemExit(f"{out_dir} already exists: choose another run")
     out_dir.mkdir(parents=True)
-    
+
     checkpoint_path = out_dir / "best_model.pt" 
 
     set_seed(SEED)
@@ -64,7 +74,10 @@ def main():
     tok = load_tokenizer()
     train_loader, val_loader, test_loader, pad_id, vocab_size, class_names = build_loaders(run_cfg=cfg, tok=tok)
 
-    model = TransformerClassifier(vocab_size, pad_id, len(class_names), cfg['d_model'], cfg['n_layers'], cfg['n_heads'], cfg['d_ff'], cfg['dropout'], cfg['max_len'], cfg['pos_type'], cfg['pool'])
+    if cfg['model_type'] == 'distilbert':
+        model = DistilBertClassifier(len(class_names))
+    else:    
+        model = TransformerClassifier(vocab_size, pad_id, len(class_names), cfg['d_model'], cfg['n_layers'], cfg['n_heads'], cfg['d_ff'], cfg['dropout'], cfg['max_len'], cfg['pos_type'], cfg['pool'])
     model = model.to(device)
     
     criterion = nn.CrossEntropyLoss()
