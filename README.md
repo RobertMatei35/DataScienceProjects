@@ -14,10 +14,12 @@ The portofolio consists of data science and machine-learning projects, primarily
 | Residential EV Charging | Processing charging data and using unsupervised learning to identify user and charging patterns. | [Open folder](Beginner/EVCharging/) | On `main` |
 | Battery Remaining Useful Life (RUL) Estimator | Comparing baseline models with a Keras neural network for battery RUL estimation. | [Open folder](Intermediate/Battery_RUL_Estimator/) | On `main` |
 | Austin Grand Prix Winner Prediction | Collecting and processing Formula 1 data from APIs, then applying machine learning to motorsport. | [Open folder](Intermediate/Formula1/AustinGP_WinnerPredictor/) | On `main` |
-| CIFAR-10 CNN Image Classification | Building a convolutional neural network for image classification, including data augmentation and GPU training. | [Open folder](https://github.com/RobertMatei35/DataScienceProjects/tree/CNN_From_Scratch/Intermediate/CNN_From_Scratch/) | On `main` |
+| CIFAR-10 CNN Image Classification | Building a convolutional neural network for image classification, including data augmentation and GPU training. | [Open folder](Intermediate/CNN_From_Scratch/) | On `main` |
+| Transfer Learning on Stanford Cars | Fine-tuning pretrained ResNet models for 196-class car classification on a 4 GB GPU and comparing them with a CNN trained from scratch. | [Open folder](Intermediate/TransferLearning_Cars/) | On `main` |
+| Vehicle Recall Classification with Transformers | Writing a transformer encoder from scratch in PyTorch and comparing it with TF-IDF and a fine-tuned DistilBERT on NHTSA recall texts. | [Open folder](Intermediate/Transformer_Recalls/) | On `main` |
 
 ## Getting started
 
-The projects are Jupyter notebooks. Open a notebook on GitHub to read it, or run it locally with Jupyter. Check the notebook for its data source, setup steps, and any project-specific requirements.
+Most projects are Jupyter notebooks. Open a notebook on GitHub to read it, or run it locally with Jupyter. Projects built as Python scripts, such as the recall classification one, list their run commands in their own README. Check the notebook for its data source, setup steps, and any project-specific requirements.
 
 Projects marked with a branch name are currently on that branch and are not yet part of the `main` branch. Their links open the corresponding branch version on GitHub.
