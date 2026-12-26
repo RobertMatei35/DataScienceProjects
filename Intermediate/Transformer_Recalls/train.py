@@ -74,7 +74,7 @@ def main():
     tok = load_tokenizer()
     train_loader, val_loader, test_loader, pad_id, vocab_size, class_names = build_loaders(run_cfg=cfg, tok=tok)
 
-    if cfg['model_type'] == 'distilbert':
+    if cfg.get('model_type') == 'distilbert':
         model = DistilBertClassifier(len(class_names))
     else:    
         model = TransformerClassifier(vocab_size, pad_id, len(class_names), cfg['d_model'], cfg['n_layers'], cfg['n_heads'], cfg['d_ff'], cfg['dropout'], cfg['max_len'], cfg['pos_type'], cfg['pool'])
