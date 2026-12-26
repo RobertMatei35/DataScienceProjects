@@ -1,0 +1,25 @@
+{
+  "run": "baseline_tfidf",
+  "params": {
+    "kind": "tfidf",
+    "C": 10,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "text_cols": [
+      "DESC_DEFECT",
+      "CONEQUENCE_DEFECT",
+      "CORRECTIVE_ACTION"
+    ]
+  },
+  "n_classes": 20,
+  "val_accuracy": 0.8716248223590716,
+  "val_macro_f1": 0.8798647441319268,
+  "val_weighted_f1": 0.8719633116449789,
+  "n_features": 98628,
+  "fit_seconds": 39.6,
+  "n_train": 16889,
+  "n_val": 2111
+}

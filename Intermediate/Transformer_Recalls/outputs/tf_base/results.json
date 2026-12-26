@@ -1,0 +1,36 @@
+{
+  "run": "tf_base",
+  "params": {
+    "text_cols": [
+      "DESC_DEFECT",
+      "CONEQUENCE_DEFECT",
+      "CORRECTIVE_ACTION"
+    ],
+    "max_len": 256,
+    "batch_size": 32,
+    "eval_batch_size": 128,
+    "d_model": 256,
+    "n_layers": 4,
+    "n_heads": 4,
+    "d_ff": 1024,
+    "dropout": 0.3,
+    "pos_type": "learned",
+    "pool": "mean",
+    "epochs": 20,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "warmup_steps": 500,
+    "clip_norm": 1.0,
+    "patience": 5
+  },
+  "n_classes": 20,
+  "val_accuracy": 0.8460445286594032,
+  "val_macro_f1": 0.8536142561096203,
+  "val_weighted_f1": 0.8458482567011947,
+  "best_epoch": 3,
+  "epochs_run": 8,
+  "n_params": 11043860,
+  "n_train": 16889,
+  "n_val": 2111,
+  "fit_seconds": 807
+}

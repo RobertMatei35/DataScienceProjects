@@ -1,0 +1,30 @@
+{
+  "run": "distilbert_ft",
+  "params": {
+    "model_type": "distilbert",
+    "text_cols": [
+      "DESC_DEFECT",
+      "CONEQUENCE_DEFECT",
+      "CORRECTIVE_ACTION"
+    ],
+    "max_len": 256,
+    "batch_size": 16,
+    "eval_batch_size": 128,
+    "epochs": 3,
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_steps": 300,
+    "clip_norm": 1.0,
+    "patience": 5
+  },
+  "n_classes": 20,
+  "val_accuracy": 0.8777830412126955,
+  "val_macro_f1": 0.8834837400493631,
+  "val_weighted_f1": 0.8779219549703766,
+  "best_epoch": 3,
+  "epochs_run": 3,
+  "n_params": 66968852,
+  "n_train": 16889,
+  "n_val": 2111,
+  "fit_seconds": 4207
+}
